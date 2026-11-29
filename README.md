@@ -40,60 +40,77 @@ The tools return explicit instructions and input context to the connected host m
 - An MCP-compatible host that can launch a local stdio server
 - A model enabled in that host to generate the lesson from the returned tool instructions
 
-## Install from source
+## Quick start
+
+The supported installation method is cloning this repository; this project is not currently published to the npm registry. Install [Node.js](https://nodejs.org/) 20 or newer and Git, then run:
 
 ```bash
 git clone https://github.com/ameenah-syed/personalized-learning-tutor-mcp.git
 cd personalized-learning-tutor-mcp
-npm install
+npm ci
+npm run smoke
 ```
 
-Start the server:
+`npm ci` installs the locked dependencies and automatically compiles TypeScript into `dist/`. The smoke check launches that compiled server, completes an MCP handshake, discovers all five tools, calls each one, and checks input validation. No model API key is required. The host model generates the teaching content from the tool results.
+
+### Connect to Codex
+
+From the cloned project directory, register the compiled server (macOS/Linux shell):
 
 ```bash
-npm start
+codex mcp add personalized-learning-tutor -- node "$PWD/dist/index.js"
+codex mcp get personalized-learning-tutor
 ```
 
-MCP hosts normally launch it automatically using the configuration below. `npm start` is useful for checking that the process starts; stdio servers wait for an MCP client and do not print a chat interface.
+On Windows PowerShell, use:
 
-## Configure an MCP host
+```powershell
+codex mcp add personalized-learning-tutor -- node "$((Get-Location).Path)/dist/index.js"
+codex mcp get personalized-learning-tutor
+```
 
-The following is a local configuration example. Replace the path with the absolute path to your clone. Make sure the host launches the server from the project directory so `npx` can find the installed dependencies.
+Start a new Codex chat after registering so it can load the server. Ask: “Use personalized-learning-tutor to teach me this excerpt,” then paste a short course excerpt. Registration is local to your Codex installation; each user registers their own clone.
 
 ### Claude Desktop / compatible JSON config
+
+Replace the path with the absolute path to your clone:
 
 ```json
 {
   "mcpServers": {
     "personalized-learning-tutor": {
-      "command": "npx",
-      "args": ["tsx", "/absolute/path/personalized-learning-tutor-mcp/src/index.ts"],
-      "cwd": "/absolute/path/personalized-learning-tutor-mcp"
+      "command": "node",
+      "args": ["/absolute/path/personalized-learning-tutor-mcp/dist/index.js"]
     }
   }
 }
 ```
 
-Some hosts do not support `cwd`. For those, use the full path to the local `tsx` executable under `node_modules/.bin/tsx`, or run a built JavaScript entry point from an absolute path.
-
 ### VS Code
 
-Add an `.vscode/mcp.json` file to a workspace (use your own absolute path):
+Add `.vscode/mcp.json` to your workspace:
 
 ```json
 {
   "servers": {
     "personalized-learning-tutor": {
       "type": "stdio",
-      "command": "npx",
-      "args": ["tsx", "/absolute/path/personalized-learning-tutor-mcp/src/index.ts"],
-      "cwd": "/absolute/path/personalized-learning-tutor-mcp"
+      "command": "node",
+      "args": ["/absolute/path/personalized-learning-tutor-mcp/dist/index.js"]
     }
   }
 }
 ```
 
-Host configuration formats change over time. Consult your client’s current MCP documentation if it expects a different config shape.
+These configurations launch the compiled server directly and work independently of the host's working directory. If a desktop host cannot find `node`, replace `node` with its absolute executable path (find it with `command -v node` on macOS/Linux or `where.exe node` on Windows). Restart the host after editing its configuration.
+
+### Startup and troubleshooting
+
+- `npm start` runs the compiled stdio server. It waits for an MCP client; it does not display a chat interface. Press Ctrl+C to stop a manual run.
+- If `dist/index.js` is missing, run `npm ci` again. If installation scripts were disabled, run `npm run build` explicitly. The initial build requires development dependencies, so do not use `--omit=dev` for the initial install.
+- After pulling source updates, run `npm ci` to install the matching dependencies and rebuild.
+- If npm reports a cache permission error, use a writable cache, for example `npm ci --cache .npm-cache`, and exclude that directory from version control.
+- This is a local stdio MCP, so hosts requiring a remote HTTP URL cannot connect to it directly.
 
 ## Example interaction
 
@@ -116,11 +133,13 @@ For best source fidelity, provide a relevant excerpt and any page, section, or l
 ## Development
 
 ```bash
-npm install
-npm start
+npm ci
+npm run typecheck
+npm run smoke
+npm run dev
 ```
 
-For interactive local exploration, use the MCP Inspector:
+Use `npm run dev` while editing TypeScript. Run `npm run build` before launching the compiled server or Inspector. For interactive local exploration, use the MCP Inspector (downloads the Inspector on first use):
 
 ```bash
 npm run inspect

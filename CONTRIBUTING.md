@@ -18,8 +18,12 @@ Open an issue describing the learner problem, proposed behavior, and any researc
 ## Local workflow
 
 ```bash
-npm install
-npm start
+npm ci
+npm run typecheck
+npm run smoke
+npm run dev
+# After editing, build before running the Inspector:
+npm run build
 npm run inspect
 ```
 

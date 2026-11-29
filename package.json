@@ -4,15 +4,33 @@
   "description": "An open-source MCP server for source-grounded, personalized, multimodal tutoring and adaptive practice.",
   "type": "module",
   "private": false,
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
-    "start": "tsx src/index.ts",
-    "inspect": "npx @modelcontextprotocol/inspector npx tsx src/index.ts"
+    "prepare": "npm run build",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "smoke": "node scripts/smoke.mjs",
+    "inspect": "npx @modelcontextprotocol/inspector node dist/index.js"
   },
   "keywords": [
-    "mcp", "model-context-protocol", "learning", "teaching", "tutor", "education",
-    "personalized-learning", "ai-tutor", "study", "active-recall", "learn-your-way",
-    "multimodal-learning", "formative-assessment", "pedagogy"
+    "mcp",
+    "model-context-protocol",
+    "learning",
+    "teaching",
+    "tutor",
+    "education",
+    "personalized-learning",
+    "ai-tutor",
+    "study",
+    "active-recall",
+    "learn-your-way",
+    "multimodal-learning",
+    "formative-assessment",
+    "pedagogy"
   ],
   "license": "MIT",
   "dependencies": {
