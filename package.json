@@ -1,0 +1,27 @@
+{
+  "name": "personalized-learning-tutor-mcp",
+  "version": "0.1.0",
+  "description": "An open-source MCP server for source-grounded, personalized, multimodal tutoring and adaptive practice.",
+  "type": "module",
+  "private": false,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "tsx src/index.ts",
+    "inspect": "npx @modelcontextprotocol/inspector npx tsx src/index.ts"
+  },
+  "keywords": [
+    "mcp", "model-context-protocol", "learning", "teaching", "tutor", "education",
+    "personalized-learning", "ai-tutor", "study", "active-recall", "learn-your-way",
+    "multimodal-learning", "formative-assessment", "pedagogy"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.0",
+    "typescript": "^6.0.0",
+    "@types/node": "^24.0.0"
+  }
+}
