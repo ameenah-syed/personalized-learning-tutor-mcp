@@ -29,5 +29,8 @@ jobs:
       - name: Build and type-check TypeScript
         run: npm run build
 
+      - name: Run deterministic protocol regression tests
+        run: npm test
+
       - name: Smoke-test the MCP protocol and all five tools
         run: npm run smoke

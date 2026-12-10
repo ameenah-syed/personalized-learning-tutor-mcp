@@ -135,9 +135,12 @@ For best source fidelity, provide a relevant excerpt and any page, section, or l
 ```bash
 npm ci
 npm run typecheck
+npm test
 npm run smoke
 npm run dev
 ```
+
+`npm test` runs three deterministic public-protocol regression groups: verbatim source/caveat/reference preservation, quiz defaults and explicit overrides, and source-length/view validation with valid boundary controls. Build first after changing source; tests use `dist/`. They verify server briefs and validation, not host-model output or learning efficacy. No API key is needed.
 
 Use `npm run dev` while editing TypeScript. Run `npm run build` before launching the compiled server or Inspector. For interactive local exploration, use the MCP Inspector (downloads the Inspector on first use):
 
