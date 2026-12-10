@@ -22,7 +22,7 @@ server.registerTool("start_lesson", {
     challenge: z.string().max(500).optional().describe("A specific point of confusion or common misconception."),
     preferredStyle: z.string().max(300).optional().describe("For example: worked example, plain-language explanation, derivation, or professor-style lecture."),
   }),
-}, async (input) => ({ content: [{ type: "text", text: createLessonBrief({ ...input, sourceText: input.sourceText.trim() }) }] }));
+}, async (input) => ({ content: [{ type: "text", text: createLessonBrief(input) }] }));
 
 server.registerTool("create_learning_view", {
   title: "Create an alternate learning view",
