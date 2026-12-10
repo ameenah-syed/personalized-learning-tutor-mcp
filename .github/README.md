@@ -7,8 +7,8 @@ deployment, or changes to application behavior.
 
 1. A person chooses **Manual learning CI** in GitHub's Actions tab.
 2. One standard `ubuntu-latest` runner checks out the selected revision.
-3. Node 24 installs the existing lockfile, compiles TypeScript, then runs the
-   existing MCP smoke check.
+3. Node 24 installs the existing lockfile, compiles TypeScript, runs three
+   deterministic protocol regression groups, then runs the existing MCP smoke check.
 4. A failing command fails the job; the job has a two-minute timeout.
 
 The smoke check starts a short-lived local stdio child process, completes the
@@ -40,6 +40,7 @@ With Node 24 and npm:
 ```sh
 npm ci --ignore-scripts --no-audit --no-fund
 npm run build
+npm test
 npm run smoke
 ```
 
