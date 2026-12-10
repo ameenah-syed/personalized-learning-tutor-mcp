@@ -1,11 +1,12 @@
-# Manual learning CI
+# Learning CI
 
 This small workflow demonstrates GitHub-hosted CI without a server, model key,
 deployment, or changes to application behavior.
 
 ## What Happens
 
-1. A person chooses **Manual learning CI** in GitHub's Actions tab.
+1. A pull request targeting `main` opens, reopens, or receives a new commit,
+   or a person chooses **Manual learning CI** in GitHub's Actions tab.
 2. One standard `ubuntu-latest` runner checks out the selected revision.
 3. Node 24 installs the existing lockfile, compiles TypeScript, runs three
    deterministic protocol regression groups, then runs the existing MCP smoke check.
@@ -17,7 +18,12 @@ input. It does not call an AI provider or start an HTTP service.
 
 ## Why These Settings
 
-- `workflow_dispatch` only: pushes and pull requests do not start runs.
+- `pull_request` checks target `main`; `workflow_dispatch` remains available.
+  There is no standalone push trigger or `pull_request_target` trigger.
+- Concurrency groups use the workflow name and PR number (or ref for manual
+  runs). New runs cancel superseded runs in the same group.
+- PR checks report results; they are not required checks or merge protection.
+  This workflow does not configure branch protection or merge anything.
 - `contents: read`: the automatic GitHub token cannot modify repository content.
 - `persist-credentials: false`: checkout does not leave its Git credentials
   configured for later commands.
@@ -44,12 +50,12 @@ npm test
 npm run smoke
 ```
 
-## Review Before the First Hosted Run
+## Manual Runs And Merge Boundaries
 
-This change is prepared on a branch; it does not merge itself. GitHub requires
-the workflow definition on the default branch before manual dispatch is
-available. After a separately approved merge, select Actions, **Manual learning
-CI**, **Run workflow**, then the desired branch. Local passing commands are not
-a hosted-run result.
+PR checks can exercise a workflow change on an unmerged pull request. Manual
+dispatch requires the workflow definition on the default branch. Select Actions,
+**Manual learning CI**, **Run workflow**, then the desired branch. A green check
+is evidence for review, not approval to merge. Local passing commands are not a
+hosted-run result.
 
 See [GitHub's manual workflow documentation](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow).
